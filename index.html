@@ -1,564 +1,355 @@
-<!-- Generated with Claude -->
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Analytics Portfolio</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishaan Khanna | Analytics and Machine Learning</title>
+<meta name="description" content="Ishaan Khanna: analytics professional and McGill MMA student. Projects in MLOps, healthcare AI and computer vision, each starting from a business question.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3F4F1;
+    --panel: #FFFFFF;
+    --ink: #15202B;
+    --muted: #5A6472;
+    --rule: #D6D9DD;
+    --link: #1D4ED8;
+    --steam: #0E7C7B;
+    --qloop: #C2410C;
+    --poster: #6D28D9;
+    --font: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--panel); padding: 0.5rem 0.8rem; z-index: 10; }
 
-    <style>
-      :root {
-        --navy: #0f2747;
-        --blue: #2563eb;
-        --text: #1f2937;
-        --muted: #64748b;
-        --background: #f4f7fb;
-        --white: #ffffff;
-        --border: #e2e8f0;
-      }
+  /* ---------- Top bar ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; }
+  .topbar .name { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
+  .topbar nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .topbar nav a:hover { color: var(--link); text-decoration: underline; }
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+  /* ---------- Hero ---------- */
+  .hero { padding: 3.5rem 0 1.5rem; }
+  .hero h1 { font-size: clamp(2.7rem, 6.4vw, 5rem); line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 1.4rem; max-width: 12ch; }
+  .hero .intro { font-size: 1.2rem; color: var(--muted); max-width: 40rem; margin: 0; }
+  .hero .intro strong { color: var(--ink); font-weight: 600; }
 
-      body {
-        overflow-x: hidden;
-        color: var(--text);
-        background: var(--background);
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
-        line-height: 1.65;
-      }
+  /* ---------- Question picker ---------- */
+  .picker { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; padding: 2.5rem 0 4rem; align-items: start; }
+  .questions { display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+  .q {
+    all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: 1rem;
+    padding: 1.15rem 0.4rem 1.15rem 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--font); font-size: clamp(1.25rem, 2.1vw, 1.55rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.012em; color: var(--muted);
+  }
+  .q::before { content: ""; border-radius: 3px; background: var(--rule); transition: background 160ms ease; }
+  .q[data-project="steam"] { --accent: var(--steam); }
+  .q[data-project="qloop"] { --accent: var(--qloop); }
+  .q[data-project="poster"] { --accent: var(--poster); }
+  .q:hover { color: var(--ink); }
+  .q:hover::before { background: var(--accent); opacity: 0.45; }
+  .q[aria-selected="true"] { color: var(--ink); }
+  .q[aria-selected="true"]::before { background: var(--accent); opacity: 1; }
+  .q .domain { display: block; font-size: 0.92rem; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 0.35rem; }
+  .q:focus-visible { outline-offset: 2px; }
+  .picker-hint { font-size: 0.95rem; color: var(--muted); margin: 0.9rem 0 0; }
 
-      .container {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 50px 24px 70px;
-      }
+  .case { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .case[hidden] { display: none; }
+  .case { --accent: var(--ink); }
+  .case[data-project="steam"] { --accent: var(--steam); }
+  .case[data-project="qloop"] { --accent: var(--qloop); }
+  .case[data-project="poster"] { --accent: var(--poster); }
+  .case img { display: block; width: 100%; aspect-ratio: 1260 / 700; object-fit: cover; object-position: top; border-bottom: 1px solid var(--rule); background: #eef0f2; }
+  .case-body { padding: 1.6rem 1.7rem 1.8rem; border-top: 4px solid var(--accent); }
+  .case h2 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 1.2rem; }
+  .metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; margin: 0 0 1.3rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--rule); }
+  .metric b { font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; letter-spacing: -0.03em; color: var(--accent); font-weight: 700; }
+  .metric span { color: var(--muted); font-size: 1rem; max-width: 26rem; }
+  .case dl { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.7rem 1.2rem; margin: 0 0 1.4rem; }
+  .case dt { font-weight: 600; }
+  .case dd { margin: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+  .tools li { font-size: 0.88rem; font-weight: 500; padding: 0.2rem 0.65rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); background: var(--paper); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .btn { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { background: var(--link); border-color: var(--link); color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .case.showing { animation: show 220ms ease-out; }
+    @keyframes show { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
 
-      /* ---------- HERO ---------- */
-      header {
-        margin: -50px -24px 34px;
-        padding: 64px 24px 44px;
-        text-align: center;
-        background: linear-gradient(180deg, var(--white) 0%, var(--background) 100%);
-      }
+  /* ---------- Sections ---------- */
+  section.block { padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+  section.block h2.title { font-size: clamp(1.8rem, 3.4vw, 2.4rem); letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 0.6rem; }
+  section.block .lede { color: var(--muted); margin: 0 0 2rem; max-width: 40rem; }
 
-      .photo {
-        display: block;
-        width: 160px;
-        height: 160px;
-        margin: 0 auto 20px;
-        object-fit: cover;
-        object-position: center 18%;
-        border: 4px solid var(--white);
-        border-radius: 50%;
-        box-shadow: 0 6px 20px rgba(15, 39, 71, 0.12);
-      }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+  .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+  .card img { display: block; width: 100%; aspect-ratio: 1260 / 800; object-fit: cover; border-bottom: 1px solid var(--rule); }
+  .card .body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+  .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.98rem; }
+  .card .tools { margin: auto 0 0; }
+  .card:hover h3 { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+  .card:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 
-      header h1 {
-        margin-bottom: 8px;
-        color: var(--navy);
-        font-size: clamp(36px, 5vw, 42px);
-        line-height: 1.12;
-        letter-spacing: -0.03em;
-      }
+  .about { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .about img { width: 12rem; height: 12rem; border-radius: 50%; object-fit: cover; }
+  .about-copy p { margin: 0 0 1rem; max-width: 42rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.8rem; max-width: 42rem; }
+  .facts div { border-top: 2px solid var(--ink); padding-top: 0.6rem; }
+  .facts b { display: block; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .facts span { color: var(--muted); font-size: 0.95rem; }
 
-      .hero-headline {
-        color: var(--text);
-        font-size: 18px;
-        font-weight: 650;
-      }
+  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  footer nav { display: flex; gap: 1.3rem; }
 
-      .hero-subtitle {
-        margin-top: 5px;
-        color: var(--muted);
-        font-size: 15px;
-      }
+  @media (max-width: 900px) {
+    .picker { grid-template-columns: 1fr; gap: 1.5rem; }
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .hero { padding-top: 2rem; }
+    .cards { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 1.5rem; }
+    .about img { width: 8rem; height: 8rem; }
+    .facts { grid-template-columns: 1fr; }
+    .case dl { grid-template-columns: 1fr; gap: 0.15rem; }
+    .case dd { margin-bottom: 0.6rem; }
+    .case-body { padding: 1.3rem 1.2rem 1.5rem; }
+    .topbar { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-      .skill-badges {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 18px;
-      }
+<div class="wrap">
+  <header class="topbar">
+    <a class="name" href="#top">Ishaan Khanna</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/ishaan-khanna/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ishaankhanna1998" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+</div>
 
-      .skill-badges span {
-        padding: 5px 12px;
-        color: #1d4ed8;
-        background: #eff6ff;
-        border: 1px solid #dbeafe;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 650;
-      }
+<main id="main">
+  <div class="wrap" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">I start with the question.</h1>
+      <p class="intro">I'm <strong>Ishaan Khanna</strong>, an analytics professional and McGill MMA student. Every project here began with a business question. Pick one to see how I answered it.</p>
+    </section>
 
-      .linkedin-link {
-        display: inline-flex;
-        align-items: center;
-        margin-top: 20px;
-        padding: 9px 18px;
-        color: var(--white);
-        background: var(--blue);
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-        font-size: 14px;
-        font-weight: 650;
-        text-decoration: none;
-        transition: background 220ms ease, box-shadow 220ms ease, transform 220ms ease;
-      }
-
-      .linkedin-link:hover {
-        background: #1d4ed8;
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.26);
-        transform: translateY(-1px);
-      }
-
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        width: fit-content;
-        margin: 0 auto 44px;
-        padding: 5px;
-        background: #e9eef5;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-      }
-
-      .tab-button {
-        min-width: 112px;
-        padding: 9px 20px;
-        color: #475569;
-        background: transparent;
-        border: 0;
-        border-radius: 999px;
-        cursor: pointer;
-        font: inherit;
-        font-size: 14px;
-        font-weight: 650;
-        transition: color 220ms ease, background 220ms ease, box-shadow 220ms ease;
-      }
-
-      .tab-button:hover:not(.active) {
-        color: var(--navy);
-        background: rgba(255, 255, 255, 0.65);
-      }
-
-      .tab-button.active {
-        color: var(--white);
-        background: var(--navy);
-        box-shadow: 0 4px 10px rgba(15, 39, 71, 0.18);
-      }
-
-      /* ---------- SECTIONS ---------- */
-      .tab-content {
-        display: none;
-      }
-
-      .tab-content.active {
-        display: block;
-      }
-
-      .section-header {
-        max-width: 760px;
-        margin: 0 auto 24px;
-        text-align: center;
-      }
-
-      .section-header h2 {
-        color: var(--navy);
-        font-size: clamp(26px, 4vw, 30px);
-        line-height: 1.2;
-        letter-spacing: -0.025em;
-      }
-
-      .section-header p {
-        margin-top: 9px;
-        color: var(--muted);
-        font-size: 15px;
-      }
-
-      .panel {
-        max-width: 940px;
-        margin: 0 auto;
-        padding: 30px;
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(15, 39, 71, 0.05);
-      }
-
-      .about-copy {
-        color: #475569;
-        font-size: 16px;
-      }
-
-      .about-copy p + p {
-        margin-top: 16px;
-      }
-
-      .highlights {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 28px;
-        padding-top: 28px;
-        border-top: 1px solid var(--border);
-      }
-
-      .highlight {
-        padding: 17px 16px;
-        text-align: center;
-        background: #fbfdff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        box-shadow: 0 3px 10px rgba(15, 39, 71, 0.04);
-      }
-
-      .highlight strong {
-        display: block;
-        color: var(--navy);
-        font-size: 19px;
-        line-height: 1.3;
-      }
-
-      .highlight span {
-        display: block;
-        margin-top: 3px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      /* ---------- PROJECT CARDS ---------- */
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: stretch;
-        gap: 22px;
-      }
-
-      .card {
-        display: flex;
-        min-width: 0;
-        overflow: hidden;
-        flex-direction: column;
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 15px;
-        box-shadow: 0 8px 22px rgba(15, 39, 71, 0.06);
-        transition: transform 240ms ease, box-shadow 240ms ease;
-      }
-
-      .card-link {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .card-link:focus-visible {
-        outline: 3px solid #1d4ed8;
-        outline-offset: 3px;
-      }
-
-      .card:hover {
-        box-shadow: 0 16px 34px rgba(15, 39, 71, 0.12);
-        transform: translateY(-5px);
-      }
-
-      .card-photo {
-        display: block;
-        width: 100%;
-        height: 210px;
-        object-fit: cover;
-        background: #f8fafc;
-        border-bottom: 1px solid var(--border);
-        transition: transform 260ms ease;
-      }
-
-      .card:hover .card-photo {
-        transform: scale(1.02);
-      }
-
-      .card-photo.map-photo {
-        object-fit: contain;
-        padding: 12px;
-      }
-
-      .card-text {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        padding: 23px 22px 21px;
-      }
-
-      .card-text h3 {
-        margin-bottom: 11px;
-        color: var(--navy);
-        font-size: 20px;
-        line-height: 1.25;
-        letter-spacing: -0.015em;
-      }
-
-      .card-text > p {
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.65;
-      }
-
-      .project-tools {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin-top: auto;
-        padding-top: 20px;
-      }
-
-      .project-tools span {
-        display: inline-flex;
-        align-items: center;
-        min-height: 28px;
-        padding: 5px 10px;
-        color: #1d4ed8;
-        background: #eff6ff;
-        border: 1px solid #dbeafe;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 650;
-        line-height: 1;
-      }
-
-      @media (max-width: 900px) {
-        .cards {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 640px) {
-        .container {
-          padding: 32px 16px 48px;
-        }
-
-        header {
-          margin: -32px -16px 28px;
-          padding: 44px 16px 34px;
-        }
-
-        .photo {
-          width: 135px;
-          height: 135px;
-        }
-
-        header h1 {
-          font-size: 34px;
-        }
-
-        .hero-headline {
-          font-size: 16px;
-        }
-
-        .tabs {
-          width: 100%;
-          margin-bottom: 36px;
-        }
-
-        .tab-button {
-          flex: 1;
-          min-width: 0;
-        }
-
-        .panel {
-          padding: 23px 20px;
-        }
-
-        .highlights,
-        .cards {
-          grid-template-columns: 1fr;
-        }
-
-        .card-photo {
-          height: 220px;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="container">
-      <!-- ============================================================
-         HEADER: photo, name, experiences
+    <!-- ============================================================
+         QUESTION PICKER: each question reveals one project as a case study.
+         To add a project: add a button to .questions and a matching .case panel.
          ============================================================ -->
-      <header>
-        <img src="assets/profile.jpg" class="photo" alt="Portrait of Ishaan Khanna" />
-
-        <h1>Ishaan Khanna</h1>
-        <p class="hero-headline">Analytics Professional | Turning Data Into Business Decisions</p>
-        <p class="hero-subtitle">Data Analytics · Machine Learning · Business Intelligence</p>
-        <div class="skill-badges" aria-label="Core skills">
-          <span>Python</span>
-          <span>SQL</span>
-          <span>R</span>
-          <span>Power BI</span>
+    <div class="picker">
+      <div>
+        <div class="questions" role="tablist" aria-label="Business questions" aria-orientation="vertical">
+          <button class="q" role="tab" id="tab-steam" aria-controls="case-steam" aria-selected="true" data-project="steam">
+            <span>Will a new hit game still have players years from now?<span class="domain">MLOps, gaming</span></span>
+          </button>
+          <button class="q" role="tab" id="tab-qloop" aria-controls="case-qloop" aria-selected="false" tabindex="-1" data-project="qloop">
+            <span>How do you catch an ER patient who gets worse while waiting?<span class="domain">Healthcare AI, hackathon</span></span>
+          </button>
+          <button class="q" role="tab" id="tab-poster" aria-controls="case-poster" aria-selected="false" tabindex="-1" data-project="poster">
+            <span>Does a movie poster tell audiences what kind of film it is?<span class="domain">Computer vision, marketing</span></span>
+          </button>
         </div>
-        <a
-          class="linkedin-link"
-          href="https://www.linkedin.com/in/ishaan-khanna/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View LinkedIn
+        <p class="picker-hint">Each answer links to the full project page and code.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case" id="case-steam" role="tabpanel" aria-labelledby="tab-steam" data-project="steam">
+          <img src="assets/steam_staying_power.png" alt="Monitoring dashboard showing data drift detected and an alert firing">
+          <div class="case-body">
+            <h2>Which Steam hits keep their players</h2>
+            <p class="metric"><b>0.60</b><span>PR-AUC predicting lasting games from launch-day data alone, against 0.25 for a no-skill model</span></p>
+            <dl>
+              <dt>The problem</dt>
+              <dd>Most games lose almost all their players within months; a few are still played years later. Publishers want to know which, as early as possible.</dd>
+              <dt>What we built</dt>
+              <dd>A model that uses only launch-day information, inside a production-style MLOps system: experiment tracking, a model registry, a prediction API, drift monitoring and automatic retraining. When monitoring detected drift, the system retrained and redeployed itself with no manual step.</dd>
+              <dt>My role</dt>
+              <dd>In a team of six, I turned the analysis into a tested package, set up MLflow tracking and the model registry, built the Prefect training and retraining flow, and connected the API to the registry.</dd>
+            </dl>
+            <ul class="tools" aria-label="Tools">
+              <li>scikit-learn</li><li>MLflow</li><li>Prefect</li><li>FastAPI</li><li>Docker</li><li>Grafana</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="/steam-staying-power/">See the project</a>
+              <a class="btn" href="https://github.com/ishaankhanna1998/steam-staying-power">View the code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-qloop" role="tabpanel" aria-labelledby="tab-qloop" data-project="qloop">
+          <img src="assets/qloop.png" alt="Patient chat reporting a new symptom, raised vitals and an Urgent alert for the nurse">
+          <div class="case-body">
+            <h2>QLoop: keeping every ER patient in the loop</h2>
+            <p class="metric"><b>Judges' Prize</b><span>Most Innovative, McGill × Waterloo Scope-AI-Thon 2026</span></p>
+            <dl>
+              <dt>The problem</dt>
+              <dd>Patients triaged as less urgent are meant to be rechecked while they wait, but in an understaffed ER those rechecks slip, and some patients can't speak up when they get worse.</dd>
+              <dt>What we designed</dt>
+              <dd>A self-service vitals chair and a patient chat that recheck waiting patients, flag warning signs and send nurses alerts ranked by urgency. The AI flags; nurses make every decision.</dd>
+              <dt>My role</dt>
+              <dd>In a team of five, I led the patient chat and AI design, shaped how alerts reach nurses and escalate, and produced the animated product demos for the pitch.</dd>
+            </dl>
+            <ul class="tools" aria-label="Focus areas">
+              <li>Healthcare AI</li><li>Product design</li><li>Human-in-the-loop</li><li>Prototyping</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="/qloop-er-waiting-room/">See the project</a>
+              <a class="btn" href="https://github.com/ishaankhanna1998/qloop-er-waiting-room">View the repo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-poster" role="tabpanel" aria-labelledby="tab-poster" data-project="poster">
+          <img src="assets/movie_poster_genre.png" alt="Illustrated posters showing the visual style of eight film genres">
+          <div class="case-body">
+            <h2>Judging a movie by its cover</h2>
+            <p class="metric"><b>42.8%</b><span>accuracy naming one of 8 genres from the poster alone, 2.6 times the 16.5% baseline</span></p>
+            <dl>
+              <dt>The problem</dt>
+              <dd>A poster has seconds to signal a film's genre. If a model can't read the intended genre from a draft, audiences may not either.</dd>
+              <dt>What I built</dt>
+              <dd>A ResNet-50 fine-tuned on 18,186 IMDb posters, with Grad-CAM to show what it looks at. Animation and Horror posters proved the most consistent and Drama the least; many errors were posters whose design signals another genre.</dd>
+              <dt>My role</dt>
+              <dd>Solo project, from framing and data cleaning through controlled experiments and error analysis.</dd>
+            </dl>
+            <ul class="tools" aria-label="Tools">
+              <li>PyTorch</li><li>CNN</li><li>Grad-CAM</li><li>Computer vision</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="/movie-poster-genre/">See the project</a>
+              <a class="btn" href="https://github.com/ishaankhanna1998/movie-poster-genre">View the code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ALL PROJECTS: one card per project. Copy a card to add another.
+       ============================================================ -->
+  <section class="block" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="title" id="projects-title">Projects</h2>
+      <p class="lede">Analytics, machine learning and AI product work, from problem framing to working systems.</p>
+      <div class="cards">
+        <a class="card" href="/steam-staying-power/">
+          <img src="assets/steam_staying_power.png" alt="Monitoring dashboard showing data drift detected and an alert firing" loading="lazy">
+          <div class="body">
+            <h3>Predicting Which Steam Hits Keep Their Players</h3>
+            <p>An end-to-end MLOps system that predicts staying power from launch-day data (PR-AUC 0.60 vs. 0.25) and retrains itself when data drifts. Team of six.</p>
+            <ul class="tools" aria-label="Tools"><li>MLflow</li><li>Prefect</li><li>Docker</li></ul>
+          </div>
         </a>
-      </header>
-
-      <!-- ============================================================
-         TABS
-         ============================================================ -->
-      <div class="tabs">
-        <button class="tab-button active" onclick="showTab('about')">
-          About Me
-        </button>
-        <button class="tab-button" onclick="showTab('projects')">
-          Projects
-        </button>
-      </div>
-
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
-        <div class="section-header">
-          <h2>About Me</h2>
-        </div>
-        <div class="panel">
-          <div class="about-copy">
-            <p>
-              I’m an analytics professional with three years of experience using data to solve business problems across healthcare, insurance, and risk analytics. I enjoy combining statistical modeling, machine learning, and analytical problem-solving with a strong understanding of the business decisions they support.
-            </p>
-            <p>
-              At EXL, I developed data-driven solutions that contributed to $450K in annual savings for a U.S. health insurer and improved the identification of policyholders with critical medical conditions by 30%. My experience includes predictive modeling, fraud analytics, data preparation, and communicating technical findings to business stakeholders.
-            </p>
-            <p>
-              I’m currently pursuing a Master of Management in Analytics at McGill University, where I’m expanding my technical expertise and leading an analytics capstone project with a fertility clinic.
-            </p>
-            <p>
-              I’m particularly interested in applied data science, analytics consulting, and client-facing analytical roles that combine rigorous quantitative analysis with meaningful business impact.
-            </p>
+        <a class="card" href="/qloop-er-waiting-room/">
+          <img src="assets/qloop.png" alt="Patient chat reporting a new symptom, raised vitals and an Urgent alert for the nurse" loading="lazy">
+          <div class="body">
+            <h3>QLoop: AI Alerts for ER Waiting Rooms</h3>
+            <p>Judges' Prize for Most Innovative at the McGill × Waterloo Scope-AI-Thon 2026. A vitals chair and patient chat that alert nurses when a waiting patient gets worse.</p>
+            <ul class="tools" aria-label="Focus areas"><li>Healthcare AI</li><li>Product design</li><li>Hackathon</li></ul>
           </div>
-          <div class="highlights" aria-label="Professional highlights">
-            <div class="highlight">
-              <strong>3+ Years</strong>
-              <span>Analytics Experience</span>
-            </div>
-            <div class="highlight">
-              <strong>McGill MMA</strong>
-              <span>Graduate Analytics Student</span>
-            </div>
-            <div class="highlight">
-              <strong>Python · R · SQL</strong>
-              <span>Core Analytics Tools</span>
-            </div>
+        </a>
+        <a class="card" href="/movie-poster-genre/">
+          <img src="assets/movie_poster_genre.png" alt="Illustrated posters showing the visual style of eight film genres" loading="lazy">
+          <div class="body">
+            <h3>Predicting Film Genre from Movie Posters</h3>
+            <p>A CNN that names a film's genre from its poster alone, used to study which genres are marketed most consistently, with Grad-CAM to show what drives each prediction.</p>
+            <ul class="tools" aria-label="Tools"><li>PyTorch</li><li>CNN</li><li>Computer vision</li></ul>
           </div>
-        </div>
+        </a>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- TAB 2: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
-        <div class="section-header">
-          <h2>Selected Projects</h2>
-          <p>
-            Analytics, machine learning and AI product projects, from problem framing to working models.
-          </p>
-        </div>
-        <div class="cards">
-          <!-- CARD 1 -->
-          <a class="card card-link" href="/movie-poster-genre/">
-            <img
-              class="card-photo"
-              src="assets/movie_poster_genre.png"
-              alt="Illustrated posters showing the visual style of eight film genres"
-            />
-            <div class="card-text">
-              <h3>Predicting Film Genre from Movie Posters</h3>
-              <p>
-                Built a convolutional neural network in PyTorch that classifies a film's genre
-                from its poster alone, as a consistency check for movie marketing. Fine-tunes a
-                pretrained ResNet-50 on IMDb posters and uses Grad-CAM to show which visual cues
-                drive each prediction.
-              </p>
-              <div class="project-tools" aria-label="Project tools">
-                <span>PyTorch</span>
-                <span>CNN</span>
-                <span>Computer Vision</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- CARD 2 -->
-          <a class="card card-link" href="/steam-staying-power/">
-            <img
-              class="card-photo"
-              src="assets/steam_staying_power.png"
-              alt="Monitoring dashboard showing data drift detected and an alert firing"
-            />
-            <div class="card-text">
-              <h3>Predicting Which Steam Hits Keep Their Players</h3>
-              <p>
-                Built with a team of six: an end-to-end MLOps system that predicts, from
-                launch-day data, whether a successful game keeps its players (PR-AUC 0.60 vs. a
-                0.25 baseline). When monitoring detects data drift, it retrains and redeploys the
-                model automatically.
-              </p>
-              <div class="project-tools" aria-label="Project tools">
-                <span>MLflow</span>
-                <span>Prefect</span>
-                <span>Docker</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- CARD 3 -->
-          <a class="card card-link" href="/qloop-er-waiting-room/">
-            <img
-              class="card-photo"
-              src="assets/qloop.png"
-              alt="Patient chat reporting a new symptom, raised vitals and an Urgent alert for the nurse"
-            />
-            <div class="card-text">
-              <h3>QLoop: AI Alerts for ER Waiting Rooms</h3>
-              <p>
-                Judges' Prize for Most Innovative at the McGill × Waterloo Scope-AI-Thon 2026.
-                With a team of five, designed a self-service vitals chair and patient chat that
-                recheck waiting ER patients and alert nurses when someone gets worse, while
-                nurses make every decision.
-              </p>
-              <div class="project-tools" aria-label="Project tools">
-                <span>Healthcare AI</span>
-                <span>Product Design</span>
-                <span>Hackathon</span>
-              </div>
-            </div>
-          </a>
+  <section class="block" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <img src="assets/profile.jpg" alt="Portrait of Ishaan Khanna">
+      <div class="about-copy">
+        <h2 class="title" id="about-title">About</h2>
+        <p>I'm an analytics professional with three years of experience using data to solve business problems across healthcare, insurance, and risk analytics. I enjoy combining statistical modeling, machine learning, and analytical problem-solving with a strong understanding of the business decisions they support.</p>
+        <p>At EXL, I developed data-driven solutions that contributed to $450K in annual savings for a U.S. health insurer and improved the identification of policyholders with critical medical conditions by 30%. My experience includes predictive modeling, fraud analytics, data preparation, and communicating technical findings to business stakeholders.</p>
+        <p>I'm currently pursuing a Master of Management in Analytics at McGill University, where I'm expanding my technical expertise and leading an analytics capstone project with a fertility clinic.</p>
+        <p>I'm particularly interested in applied data science, analytics consulting, and client-facing analytical roles that combine rigorous quantitative analysis with meaningful business impact.</p>
+        <div class="facts">
+          <div><b>3+ years</b><span>Analytics experience at EXL</span></div>
+          <div><b>McGill MMA</b><span>Master of Management in Analytics</span></div>
+          <div><b>Python, SQL, R</b><span>Plus Power BI and PyTorch</span></div>
         </div>
       </div>
     </div>
+  </section>
+</main>
 
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
-    <script>
-      function showTab(id) {
-        // hide all tab contents
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
-        });
-        // remove active state from all buttons
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // show the selected tab + highlight the clicked button
-        document.getElementById(id).classList.add("active");
-        event.target.classList.add("active");
+<footer>
+  <div class="wrap">
+    <span>Ishaan Khanna, Montreal</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/ishaan-khanna/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ishaankhanna1998" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Question picker: accessible tabs. Without JavaScript, every case study is shown.
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.q'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.case'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        var on = p.id === tab.getAttribute('aria-controls');
+        p.hidden = !on;
+        if (on) { p.classList.remove('showing'); void p.offsetWidth; p.classList.add('showing'); }
+      });
+      if (focus) tab.focus();
+      if (window.matchMedia('(max-width: 900px)').matches && !focus) {
+        document.getElementById(tab.getAttribute('aria-controls')).scrollIntoView({ block: 'start' });
       }
-    </script>
-  </body>
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    panels.forEach(function (p) { p.hidden = p.id !== initial.getAttribute('aria-controls'); });
+  })();
+</script>
+</body>
 </html>
